@@ -1,0 +1,84 @@
+name: sphunter-guardiao-lab
+
+x-issuer: &imagem-emissor
+  image: sphunter-guardiao-emissor:lab
+  platform: linux/amd64
+  build:
+    context: ./issuer
+    target: emissor
+
+services:
+  chaves:
+    <<: *imagem-emissor
+    command: ["python", "keys.py"]
+    network_mode: none
+    volumes:
+      - privada:/run/guardiao/private
+      - publica:/run/guardiao/public
+
+  discovery:
+    build:
+      context: .
+      dockerfile: Dockerfile.spring
+      target: discovery
+    networks: [nucleo]
+    healthcheck:
+      test: ["CMD-SHELL", "timeout 3 bash -c ': </dev/tcp/127.0.0.1/8761'"]
+      interval: 3s
+      timeout: 4s
+      retries: 30
+
+  emissor:
+    <<: *imagem-emissor
+    networks: [nucleo]
+    depends_on:
+      chaves:
+        condition: service_completed_successfully
+      discovery:
+        condition: service_healthy
+    environment:
+      TOKEN_TTL: "${TOKEN_TTL:-300}"
+      NO_PROXY: "discovery,localhost,127.0.0.1"
+      no_proxy: "discovery,localhost,127.0.0.1"
+    volumes:
+      - privada:/run/guardiao/private:ro
+      - publica:/run/guardiao/public:ro
+      - dados:/dados
+
+  recurso:
+    platform: linux/amd64
+    build:
+      context: ./issuer
+      target: recurso
+    networks: [nucleo]
+    depends_on:
+      chaves:
+        condition: service_completed_successfully
+    volumes:
+      - publica:/run/guardiao/public:ro
+
+  gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile.spring
+      target: gateway
+    networks: [entrada, nucleo]
+    depends_on:
+      chaves:
+        condition: service_completed_successfully
+      discovery:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:3000:8080"
+    volumes:
+      - publica:/run/guardiao/public:ro
+
+networks:
+  entrada:
+  nucleo:
+    internal: true
+
+volumes:
+  privada:
+  publica:
+  dados:

@@ -1,0 +1,5 @@
+**
+!app.py
+!requirements.lock
+!tests
+!tests/test_auth.py

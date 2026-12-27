@@ -1,0 +1,13 @@
+**
+!pom.xml
+!verificar-jars.sh
+!gateway
+!gateway/pom.xml
+!gateway/dependencias.sha256
+!gateway/src
+!gateway/src/**
+!discovery
+!discovery/pom.xml
+!discovery/dependencias.sha256
+!discovery/src
+!discovery/src/**

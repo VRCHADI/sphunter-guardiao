@@ -1,0 +1,11 @@
+{
+  "name": "sphunter-guardiao-experimento",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node experimento.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

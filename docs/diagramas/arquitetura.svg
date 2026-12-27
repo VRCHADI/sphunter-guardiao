@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="titulo descricao">
+  <title id="titulo">Arquitetura do Guardião</title>
+  <desc id="descricao">O navegador acessa o Spring Cloud Gateway pela porta local 3000. O Gateway usa o Eureka para descobrir o emissor Flask e encaminha a operação protegida ao recurso interno. O SQLite e a chave privada de assinatura pertencem ao emissor.</desc>
+  <defs>
+    <linearGradient id="fundo" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#102a23"/>
+      <stop offset="1" stop-color="#0c1c19"/>
+    </linearGradient>
+    <marker id="seta" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M2 2l8 4-8 4" fill="none" stroke="#b8eaa9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      text{font-family:"DejaVu Sans",Arial,sans-serif;fill:#f0f8f2}
+      .tag{font-size:19px;font-weight:700;letter-spacing:2.1px;fill:#b8eaa9}
+      .title{font-size:67px;font-weight:700;letter-spacing:-2px}
+      .sub{font-size:27px;fill:#bbd6c8}
+      .node{font-size:31px;font-weight:700}
+      .detail{font-size:24px;fill:#c5ddcf}
+      .note{font-size:21px;fill:#bbd6c8}
+      .arrowText{font-size:19px;fill:#d1edcb}
+      .mono{font-family:"DejaVu Sans Mono",monospace;font-size:22px;fill:#b8eaa9}
+      .line{fill:none;stroke:#b8eaa9;stroke-width:2.5;marker-end:url(#seta)}
+      .card{fill:#17382e;stroke:#426453;stroke-width:1.5}
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="url(#fundo)"/>
+  <path d="M68 87H1532" stroke="#3c5f4f"/>
+  <text x="70" y="57" class="tag">SPHUNTER · MISSÃO 03</text>
+  <text x="1530" y="57" text-anchor="end" class="tag">ARQUITETURA DO LABORATÓRIO</text>
+  <text x="68" y="163" class="title">A fronteira do Guardião</text>
+  <text x="72" y="213" class="sub">O Gateway é a única entrada publicada pelo laboratório com passkey.</text>
+
+  <rect x="833" y="255" width="697" height="505" rx="26" fill="#112b23" stroke="#4a735e" stroke-width="1.5" stroke-dasharray="8 8"/>
+  <text x="860" y="292" class="tag">REDE DOCKER PRIVADA</text>
+  <rect x="70" y="362" width="269" height="246" rx="22" class="card"/>
+  <text x="96" y="401" class="tag">CLIENTE</text>
+  <text x="96" y="449" class="node">Navegador</text>
+  <text x="96" y="492" class="detail">Tela e passkey</text>
+  <text x="96" y="523" class="detail">via WebAuthn.</text>
+  <text x="96" y="569" class="mono">localhost:3000</text>
+
+  <rect x="438" y="330" width="338" height="315" rx="22" fill="#22503f" stroke="#8ede9d" stroke-width="2"/>
+  <text x="466" y="372" class="tag">ENTRADA PUBLICADA</text>
+  <text x="466" y="420" class="node">Spring Cloud</text>
+  <text x="466" y="458" class="node">Gateway</text>
+  <text x="466" y="507" class="detail">Valida JWT e escopos.</text>
+  <text x="466" y="541" class="detail">Encaminha as rotas</text>
+  <text x="466" y="575" class="detail">da lista permitida.</text>
+  <text x="466" y="615" class="mono">127.0.0.1:3000</text>
+
+  <rect x="1040" y="318" width="455" height="110" rx="16" class="card"/>
+  <text x="1064" y="359" class="node">Eureka</text>
+  <text x="1064" y="396" class="detail">Registro e descoberta de serviços</text>
+  <text x="1470" y="357" text-anchor="end" class="mono">8761</text>
+
+  <rect x="1040" y="456" width="455" height="125" rx="16" class="card"/>
+  <text x="1064" y="497" class="node">Emissor Flask</text>
+  <text x="1064" y="534" class="detail">SQLite e emissão de JWT</text>
+  <text x="1064" y="559" class="note">Chave privada guardada no emissor</text>
+  <text x="1470" y="496" text-anchor="end" class="mono">5000</text>
+
+  <rect x="1040" y="607" width="455" height="122" rx="16" class="card"/>
+  <text x="1064" y="650" class="node">Serviço da missão</text>
+  <text x="1064" y="686" class="detail">Revalida JWT e escopos.</text>
+  <text x="1064" y="712" class="note">Aplica a regra de acesso à missão.</text>
+  <text x="1470" y="649" text-anchor="end" class="mono">5001</text>
+
+  <path d="M340 483H431" class="line"/>
+  <text x="386" y="463" text-anchor="middle" class="arrowText">HTTP</text>
+  <path d="M777 391H884V374H1032" class="line" stroke-dasharray="6 6"/>
+  <text x="953" y="355" text-anchor="middle" class="arrowText">descobre</text>
+  <path d="M777 520H1032" class="line"/>
+  <text x="920" y="503" text-anchor="middle" class="arrowText">autenticação</text>
+  <path d="M777 600H884V668H1032" class="line"/>
+  <text x="953" y="649" text-anchor="middle" class="arrowText">missão</text>
+
+  <path d="M70 793H1530" stroke="#3c5f4f"/>
+  <text x="72" y="836" class="note">A chave pública é montada no Gateway e no serviço da missão. O Eureka, o emissor e o recurso ficam na rede privada.</text>
+</svg>

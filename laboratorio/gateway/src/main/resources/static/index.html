@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>O Guardião · SPHUNTER</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="barra">
+    <span class="marca">SPHUNTER</span>
+    <span class="ambiente">Laboratório local</span>
+  </header>
+  <main class="layout">
+    <section class="apresentacao" aria-labelledby="titulo">
+      <p class="missao">Missão 03</p>
+      <h1 id="titulo">O Guardião</h1>
+      <p>Use uma passkey do seu dispositivo para acessar a missão.</p>
+    </section>
+    <section class="painel" aria-labelledby="secao">
+      <h2 id="secao">Entrar</h2>
+      <p id="mensagem" role="status" aria-live="polite" hidden></p>
+      <div id="acesso">
+        <button class="principal" type="button" id="passkey">Entrar com passkey</button>
+        <details id="primeiro">
+          <summary>Primeiro acesso</summary>
+          <p>Use uma conta fictícia para cadastrar uma passkey neste dispositivo.</p>
+          <form id="conta">
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" autocomplete="username"
+                   placeholder="agente@example.com" required maxlength="254">
+            <label for="senha">Senha inicial</label>
+            <input id="senha" name="senha" type="password" minlength="15"
+                   maxlength="128" autocomplete="current-password" required>
+            <div class="acoes">
+              <button type="submit" value="cadastro">Criar conta</button>
+              <button type="submit" value="login">Entrar com senha inicial</button>
+            </div>
+          </form>
+        </details>
+      </div>
+      <div id="sessao" hidden>
+        <p id="metodo"></p>
+        <button class="principal" type="button" id="ativar">Ativar passkey</button>
+        <button class="principal" type="button" id="abrir" hidden>Consultar missão</button>
+        <p id="resultado" hidden></p>
+        <button class="textual" type="button" id="sair">Sair</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

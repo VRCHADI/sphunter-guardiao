@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="titulo descricao">
+  <title id="titulo">Fluxo de login com passkey do Guardião</title>
+  <desc id="descricao">No primeiro acesso, a pessoa cria a conta com senha inicial e ativa a passkey. No login seguinte, o autenticador assina o desafio, o emissor verifica a resposta e emite um JWT. O Gateway e o recurso verificam o token antes de liberar a missão.</desc>
+  <defs>
+    <linearGradient id="fundo" x2="1" y2="1">
+      <stop stop-color="#102a23"/>
+      <stop offset="1" stop-color="#0c1c19"/>
+    </linearGradient>
+    <marker id="seta" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M2 2l8 4-8 4" fill="none" stroke="#b8eaa9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      text{font-family:"DejaVu Sans",Arial,sans-serif;fill:#f0f8f2}
+      .tag{font-size:19px;font-weight:700;letter-spacing:2.2px;fill:#b8eaa9}
+      .title{font-size:64px;font-weight:700;letter-spacing:-2px}
+      .sub{font-size:26px;fill:#bbd6c8}
+      .step{font-size:28px;font-weight:700}
+      .detail{font-size:23px;fill:#c5ddcf}
+      .card{fill:#17382e;stroke:#456653;stroke-width:1.5}
+      .arrow{stroke:#b8eaa9;stroke-width:2.5;marker-end:url(#seta)}
+      .status{font-family:"DejaVu Sans Mono",monospace;font-size:31px;font-weight:700}
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="url(#fundo)"/>
+  <path d="M68 87H1532" stroke="#3c5f4f"/>
+  <text x="70" y="57" class="tag">SPHUNTER · MISSÃO 03</text>
+  <text x="1530" y="57" text-anchor="end" class="tag">FLUXO DE AUTENTICAÇÃO</text>
+  <text x="68" y="163" class="title">Da senha inicial à passkey</text>
+  <text x="72" y="211" class="sub">WebAuthn autentica a pessoa. O JWT transporta a autorização para consultar a missão.</text>
+
+  <text x="72" y="269" class="tag">PRIMEIRO ACESSO</text>
+  <rect x="70" y="289" width="444" height="133" rx="18" class="card"/>
+  <rect x="578" y="289" width="444" height="133" rx="18" class="card"/>
+  <rect x="1086" y="289" width="444" height="133" rx="18" class="card"/>
+  <text x="96" y="335" class="step">Criar conta fictícia</text>
+  <text x="96" y="375" class="detail">Entrar com a senha inicial.</text>
+  <text x="604" y="335" class="step">Ativar a passkey</text>
+  <text x="604" y="375" class="detail">O autenticador cria a credencial.</text>
+  <text x="1112" y="335" class="step">Concluir a ativação</text>
+  <text x="1112" y="375" class="detail">O emissor desativa a senha inicial.</text>
+  <path d="M517 356H569" class="arrow"/>
+  <path d="M1025 356H1077" class="arrow"/>
+
+  <text x="72" y="478" class="tag">NOVO LOGIN</text>
+  <rect x="70" y="498" width="444" height="149" rx="18" class="card"/>
+  <rect x="578" y="498" width="444" height="149" rx="18" class="card"/>
+  <rect x="1086" y="498" width="444" height="149" rx="18" class="card"/>
+  <text x="96" y="544" class="step">Pedir um desafio</text>
+  <text x="96" y="584" class="detail">A tela solicita o desafio WebAuthn</text>
+  <text x="96" y="616" class="detail">ao emissor pelo Gateway.</text>
+  <text x="604" y="544" class="step">Usar o autenticador</text>
+  <text x="604" y="584" class="detail">O dispositivo verifica a pessoa</text>
+  <text x="604" y="616" class="detail">e assina o desafio.</text>
+  <text x="1112" y="544" class="step">Verificar e emitir JWT</text>
+  <text x="1112" y="584" class="detail">O emissor confere o desafio,</text>
+  <text x="1112" y="616" class="detail">a origem e a credencial.</text>
+  <path d="M517 572H569" class="arrow"/>
+  <path d="M1025 572H1077" class="arrow"/>
+
+  <rect x="70" y="704" width="1460" height="131" rx="22" fill="#22503f" stroke="#83d69a" stroke-width="1.7"/>
+  <text x="95" y="748" class="tag">GET /api/missao</text>
+  <text x="95" y="790" class="detail">Gateway e serviço verificam o token.</text>
+  <path d="M599 728v83M872 728v83M1186 728v83" stroke="#62937a"/>
+  <text x="627" y="753" class="status" style="fill:#ffdea9">401</text>
+  <text x="627" y="791" class="detail">Sem token</text>
+  <text x="903" y="753" class="status" style="fill:#ffdea9">403</text>
+  <text x="903" y="791" class="detail">Token de senha inicial</text>
+  <text x="1217" y="753" class="status" style="fill:#b8eaa9">200</text>
+  <text x="1217" y="791" class="detail">Token de passkey</text>
+</svg>

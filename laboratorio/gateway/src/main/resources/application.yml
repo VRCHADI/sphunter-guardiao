@@ -1,0 +1,22 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: guardiao-gateway
+  cloud:
+    gateway:
+      server:
+        webflux:
+          httpclient:
+            connect-timeout: 1500
+            response-timeout: 10s
+management:
+  endpoints:
+    access:
+      default: none
+eureka:
+  client:
+    register-with-eureka: false
+    registry-fetch-interval-seconds: 5
+    service-url:
+      defaultZone: http://discovery:8761/eureka/

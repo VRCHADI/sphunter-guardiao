@@ -1,0 +1,22 @@
+name: sphunter-guardiao
+
+include:
+  - ./laboratorio/compose.yaml
+
+services:
+  api:
+    profiles: [api]
+    platform: linux/amd64
+    build: ./api
+    ports:
+      - "127.0.0.1:5000:5000"
+    volumes:
+      - api-dados:/app/instance
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 5000), 2).close()"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  api-dados:
