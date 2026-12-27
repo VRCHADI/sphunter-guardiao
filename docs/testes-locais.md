@@ -74,7 +74,7 @@ Execute os comandos a partir da raiz do repositório. Use somente dados fictíci
     docker compose up --wait -d api
     curl -sS -w '\nHTTP %{http_code}\n' "$url/login" \
       -H 'Content-Type: application/json' -d "$dados"
-    rm -f "$cookies"
+    rm -- "$cookies"
 
 **Esperado:** `200` com as credenciais originais. A suíte de 1.1 verifica o formato Argon2id do hash gravado.
 
@@ -131,10 +131,10 @@ Em Linux, se o Playwright indicar bibliotecas de sistema ausentes, instale os re
 
 Acompanhe o [roteiro da banca](roteiro-demo.md). A demonstração usa a versão 1.0.1 e um autenticador virtual do Chromium.
 
-Para repetir a verificação de integridade no build:
+Com o laboratório iniciado, rode:
 
-    docker compose build gateway discovery
+    sh laboratorio/tests/integridade.sh
 
-**Esperado:** o build confere a lista e os hashes dos JARs empacotados. A revisão 1.0.1 também registrou a recusa de um manifesto temporário com um hash divergente, usando o binário original.
+**Esperado:** os manifestos originais são aceitos e uma cópia temporária com um hash divergente é recusada. O ensaio usa o binário original dos contêineres. O build também confere os manifestos.
 
 **Objetivo.** Mostrar que uma dependência transitiva entra na fronteira de confiança. O hash confirma o artefato esperado, e a [triagem dos avisos](../laboratorio/TRIAGEM-AVISOS.md) registra a avaliação das versões.

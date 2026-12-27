@@ -30,6 +30,7 @@ Abra **http://localhost:3000** no Chrome ou Edge recente. Em **Primeiro acesso**
 
 - [Roteiro local e suíte automatizada](docs/testes-locais.md#2-laboratório-com-passkey)
 - [Roteiro da demonstração](docs/roteiro-demo.md)
+- [Ensaio de integridade inspirado no xz](docs/testes-locais.md#3-demonstração-e-lição-do-caso-xz)
 - [Triagem Java da versão 1.0.1](laboratorio/TRIAGEM-AVISOS.md) e [relatório do experimento](laboratorio/EXPERIMENTO.md)
 
 ## Arquitetura
