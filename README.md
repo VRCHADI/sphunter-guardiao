@@ -8,10 +8,10 @@ O Guardião é um projeto educacional de autenticação com dados fictícios. A 
 
 ## Clonar
 
-Faça o clone a partir da pasta onde salvou o arquivo `SPHUNTER-Guardiao.bundle`:
-
-    git clone SPHUNTER-Guardiao.bundle sphunter-guardiao
+    git clone https://github.com/VRCHADI/sphunter-guardiao.git
     cd sphunter-guardiao
+
+Se estiver usando a cópia em bundle, rode `git clone SPHUNTER-Guardiao.bundle sphunter-guardiao` na pasta onde salvou o arquivo.
 
 Use Docker com Compose v2.20 ou superior. As imagens Python usam Linux x86-64.
 
