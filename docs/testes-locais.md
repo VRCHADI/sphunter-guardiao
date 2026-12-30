@@ -86,7 +86,7 @@ Execute os comandos a partir da raiz do repositório. Use somente dados fictíci
 
 1. Execute `docker compose up --build -d`.
 2. Abra `http://localhost:3000` no Chrome ou Edge recente. Use o nome `localhost`, configurado como origem WebAuthn.
-3. Em **Primeiro acesso**, registre uma conta fictícia com uma senha de 15 a 128 caracteres. Clique em **Ativar passkey** e confirme no autenticador.
+3. Em **Primeiro acesso**, registre uma conta fictícia com uma senha de 15 a 128 caracteres. Para demonstrar o armazenamento da senha, siga o [teste de armazenamento no SQLite](#25-comprovar-o-armazenamento-no-sqlite) antes de ativar a passkey. Para seguir direto ao login, clique em **Ativar passkey** e confirme no autenticador.
 4. Clique em **Sair**. Em seguida, use **Entrar com passkey**.
 
 **Esperado:** a tela informa que a identidade foi verificada com passkey.
@@ -126,6 +126,26 @@ Em Linux, se o Playwright indicar bibliotecas de sistema ausentes, instale os re
 **Esperado:** depois de vencer, o token recebe `401`. A última linha volta à validade padrão do laboratório.
 
 **Objetivo.** Demonstrar que a verificação independente do emissor respeita o prazo do token.
+
+### 2.5 Comprovar o armazenamento no SQLite
+
+1. Na raiz do repositório, rode `docker compose up --build -d` e abra `http://localhost:3000`.
+2. Em **Primeiro acesso**, crie uma conta fictícia com uma senha de pelo menos 15 caracteres. Use um e-mail novo, por exemplo `banca-hash@example.com`. Quando aparecer **Ativar passkey**, pare nessa tela.
+3. No terminal, rode o comando abaixo com o mesmo e-mail.
+
+   ```bash
+   sh laboratorio/tests/provar-hash.sh banca-hash@example.com
+   ```
+
+4. Clique em **Ativar passkey**, confirme no autenticador e rode o mesmo comando novamente.
+5. Clique em **Sair**. Tente entrar com a senha inicial em **Primeiro acesso** e observe a recusa. Depois, clique em **Entrar com passkey** para comprovar que a conta continua acessível.
+
+| Momento | Formato de `senha_hash` | Tamanho observado | Passkey cadastrada |
+| --- | --- | ---: | --- |
+| Antes da ativação | Argon2id | 97 caracteres | Não |
+| Depois da ativação | Campo vazio | 0 caracteres | Sim |
+
+**Objetivo.** Confirmar que o emissor grava um hash Argon2id, limpa o campo após a ativação e passa a autenticar a conta por passkey. O script consulta o SQLite em modo somente leitura e exibe o formato, o tamanho e a presença da passkey. A prova cobre o registro ativo. Cópias antigas do banco ficam fora desta verificação.
 
 ## 3. Demonstração e lição do caso xz
 

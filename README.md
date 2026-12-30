@@ -29,6 +29,7 @@ A API escuta em `http://127.0.0.1:5000`. Os oito testes rodam dentro do contêin
 Abra **http://localhost:3000** no Chrome ou Edge recente. Em **Primeiro acesso**, cadastre uma conta fictícia com senha de pelo menos 15 caracteres. Clique em **Ativar passkey**, confirme no autenticador e saia. Volte por **Entrar com passkey** e selecione **Consultar missão**.
 
 - [Roteiro local e suíte automatizada](docs/testes-locais.md#2-laboratório-com-passkey)
+- [Prova no SQLite antes e depois da passkey](docs/testes-locais.md#25-comprovar-o-armazenamento-no-sqlite)
 - [Roteiro da demonstração](docs/roteiro-demo.md)
 - [Ensaio de integridade inspirado no xz](docs/testes-locais.md#3-demonstração-e-lição-do-caso-xz)
 - [Triagem Java da versão 1.0.1](laboratorio/TRIAGEM-AVISOS.md) e [relatório do experimento](laboratorio/EXPERIMENTO.md)

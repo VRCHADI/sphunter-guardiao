@@ -11,10 +11,12 @@
 | 00:52–01:07 | **Caso xz.** “O xz mostrou que uma dependência indireta pode chegar ao processo de autenticação. Aqui o build confere os hashes do que entra no pacote. Mudamos um hash esperado de propósito e o verificador recusou a divergência.” |
 | 01:07–01:14 | **Fecho.** “O hash identifica o artefato aprovado. Nesta revisão, o OSV retornou zero correspondências nas 170 coordenadas Java consultadas.” |
 
-## Se a banca pedir para ver ao vivo
+## Demonstração ao vivo com a prova do SQLite
 
-1. Na raiz do repositório clonado, execute `docker compose up --build -d`. Abra `http://localhost:3000` num navegador com suporte a passkeys. Cadastre uma conta fictícia em **Primeiro acesso**, ative a passkey e saia.
-2. Clique em **Entrar com passkey** e **Consultar missão**. Mostre a tela liberada. O vídeo traz as respostas HTTP capturadas da mesma execução para comparar senha, passkey e caminhos internos sem projetar um token.
-3. Se perguntarem sobre xz, abra a seção **Dependências** do [README do laboratório](../laboratorio/README.md) ou a [triagem dos avisos](../laboratorio/TRIAGEM-AVISOS.md). A demonstração de integridade altera o valor esperado de um manifesto temporário, com a biblioteca intacta.
+1. Na raiz do repositório, execute `docker compose up --build -d`. Abra `http://localhost:3000` em um navegador com suporte a passkeys. Crie uma conta fictícia em **Primeiro acesso** e pare ao chegar em **Ativar passkey**.
+2. Projete o terminal e rode `sh laboratorio/tests/provar-hash.sh banca-hash@example.com`, usando o e-mail escolhido no cadastro. Diga: “O emissor guardou um hash Argon2id no SQLite. O script exibe só o formato e o tamanho.”
+3. Ative a passkey e rode o mesmo comando. Diga: “Agora o campo tem zero caracteres, e a passkey está cadastrada. Essa leitura prova a mudança no registro ativo.” [Passo a passo e saída esperada](testes-locais.md#25-comprovar-o-armazenamento-no-sqlite)
+4. Clique em **Sair**, tente a senha inicial em **Primeiro acesso** e mostre a recusa. Depois clique em **Entrar com passkey** e **Consultar missão**. Mostre a tela liberada. O vídeo traz as respostas HTTP para comparar os dois métodos e as rotas internas do Gateway.
+5. Para explicar a lição do xz, mostre a seção **Dependências** do [README do laboratório](../laboratorio/README.md) ou a [triagem dos avisos](../laboratorio/TRIAGEM-AVISOS.md). A demonstração de integridade altera o valor esperado de um manifesto temporário e usa a biblioteca original.
 
 **Frase para perguntas:** “É um laboratório local com dados fictícios. A fronteira do Gateway e o uso de passkey foram demonstrados. A revisão cobre os JARs de execução. Uma publicação externa exige uma avaliação própria do ambiente.”
