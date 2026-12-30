@@ -149,7 +149,7 @@ Em Linux, se o Playwright indicar bibliotecas de sistema ausentes, instale os re
 
 ## 3. Demonstração e lição do caso xz
 
-Acompanhe o [roteiro da banca](roteiro-demo.md). A demonstração usa a versão 1.0.1 e um autenticador virtual do Chromium.
+Abra o [vídeo local de 1 min 14 s](../demos/demo-guardiao.mp4) e acompanhe o [roteiro da banca](roteiro-demo.md). O vídeo usa a versão 1.0.1 e um autenticador virtual do Chromium.
 
 Com o laboratório iniciado, rode:
 
